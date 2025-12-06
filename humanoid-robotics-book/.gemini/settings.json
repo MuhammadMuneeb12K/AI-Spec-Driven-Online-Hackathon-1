@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "test": {
+      "command": "echo",
+      "args": ["test"]
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["@upstash/context7-mcp"]
+    },
+    "npm-install": {
+      "command": "npm",
+      "args": ["install"]
+    },
+    "docusaurus-build": {
+      "command": "npx",
+      "args": ["docusaurus", "build"]
+    },
+    "docusaurus-dev": {
+      "command": "npx",
+      "args": ["docusaurus", "start"]
+    },
+    "github-pull": {
+      "command": "git",
+      "args": ["pull", "origin", "main"]
+    },
+    "github-commit": {
+      "command": "git",
+      "args": ["add", "."]
+    },
+    "github-push": {
+      "command": "git",
+      "args": ["commit", "-m", "Update docs via Gemini MCP && git push origin main"]
+    },
+    "github-pages-deploy": {
+      "command": "npx",
+      "args": ["gh-pages", "-d", "build"]
+    }
+  }
+}
