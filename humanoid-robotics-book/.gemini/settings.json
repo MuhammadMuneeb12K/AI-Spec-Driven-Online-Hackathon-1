@@ -9,8 +9,7 @@
     "context7": {
       "command": "npx",
       "args": [
-        "@upstash/context7-mcp",
-        "--global"
+        "@upstash/context7-mcp"
       ]
     },
     "npm-install": {
@@ -23,16 +22,14 @@
       "command": "npx",
       "args": [
         "docusaurus",
-        "build",
-        "--global"
+        "build"
       ]
     },
     "docusaurus-dev": {
       "command": "npx",
       "args": [
         "docusaurus",
-        "start",
-        "--global"
+        "start"
       ]
     },
     "github-pull": {
@@ -69,8 +66,7 @@
     "github-mcp": {
       "command": "node",
       "args": [
-        "C:\\Users\\HP\\AppData\\Roaming\\npm\\node_modules\\@modelcontextprotocol\\server-github\\dist\\index.js",
-        "--global"
+        "C:\\Users\\HP\\AppData\\Roaming\\npm\\node_modules\\@modelcontextprotocol\\server-github\\dist\\index.js"
       ],
       "env": {
         "GITHUB_TOKEN": "YOUR_GITHUB_TOKEN"
@@ -80,8 +76,7 @@
       "command": "npx",
       "args": [
         "gh-pages",
-        "build",
-        "--global"
+        "build"
       ]
     }
   }

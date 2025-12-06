@@ -1,0 +1,157 @@
+# Chapter 1: The Robotic Nervous System (ROS 2)
+
+Welcome to the world of humanoid robotics! In this chapter, you'll learn about the fundamental software that acts as the nervous system for modern robots: the Robot Operating System (ROS) 2. We'll explore how ROS 2 enables communication between different parts of a robot, how to model your robot's physical structure, and how to orchestrate complex behaviors.
+
+## ROS 2 Architecture & DDS
+
+At its core, ROS 2 is a set of software libraries and tools that help you build robot applications. It's designed for distributed robotics, meaning you can have multiple computers and devices all working together to control a single robot.
+
+The **ROS Graph** is the network of all the different programs (called **nodes**) running in your ROS system. Each node is responsible for a specific task, like reading from a sensor, controlling a motor, or planning a path.
+
+Nodes communicate with each other through a middleware called **DDS (Data Distribution Service)**. DDS is an industry standard for real-time, reliable communication. It allows nodes to discover each other automatically and exchange data in a variety of ways:
+
+*   **Topics:** A publish-subscribe system where nodes can publish messages to a named "topic," and other nodes can subscribe to that topic to receive the messages. This is great for continuous streams of data, like sensor readings.
+*   **Services:** A request-reply system where one node can send a request to another and wait for a response. This is useful for one-off tasks, like asking a camera to take a picture.
+*   **Actions:** Similar to services, but for long-running tasks. A node can send a goal to an action server, which will then work on the goal and provide periodic feedback until it's complete.
+
+One of the key features of DDS is its **Quality of Service (QoS)** settings. These allow you to fine-tune the communication between nodes, specifying things like:
+
+*   **Reliability:** Should every message be guaranteed to arrive, or is it okay to drop some for the sake of speed?
+*   **Durability:** Should new subscribers to a topic receive the last few messages that were sent, or only new ones?
+*   **History:** How many messages should be kept in a topic's history?
+
+<details>
+  <summary>DDS Vendors</summary>
+  <p>ROS 2 uses a ROS Middleware Interface (RMW) that allows you to switch between different DDS implementations. The default is eProsima's Fast DDS, but you can also use RTI's Connext DDS, Eclipse's Cyclone DDS, and others.</p>
+</details>
+
+## Building Python Nodes with rclpy
+
+`rclpy` is the Python client library for ROS 2. It allows you to write ROS 2 nodes in Python, giving you access to all the core ROS 2 functionality.
+
+Here's a basic example of a ROS 2 node that subscribes to a topic:
+
+```python
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+class MinimalSubscriber(Node):
+
+    def __init__(self):
+        super().__init__('minimal_subscriber')
+        self.subscription = self.create_subscription(
+            String,
+            'topic',
+            self.listener_callback,
+            10)
+        self.subscription  # prevent unused variable warning
+
+    def listener_callback(self, msg):
+        self.get_logger().info('I heard: "%s"' % msg.data)
+
+
+def main(args=None):
+    rclpy.init(args=args)
+
+    minimal_subscriber = MinimalSubscriber()
+
+    rclpy.spin(minimal_subscriber)
+
+    # Destroy the node explicitly
+    # (optional - otherwise it will be done automatically
+    # when the garbage collector destroys the node object)
+    minimal_subscriber.destroy_node()
+    rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+```
+
+### `rclpy` Best Practices:
+
+*   **Structure:** Always structure your node as a class that inherits from `rclpy.node.Node`.
+*   **Timers:** For periodic tasks, use `self.create_timer()` instead of `time.sleep()`.
+*   **Callbacks:** Keep your callback functions short and non-blocking.
+*   **Logging:** Use `self.get_logger().info()`, `warn()`, etc., for all your output.
+*   **Parameters:** Declare any configurable variables as parameters using `self.declare_parameter()`.
+
+## URDF for Humanoid Robots
+
+**URDF (Unified Robot Description Format)** is an XML format for representing a robot's physical model. It describes the robot's **links** (the rigid parts) and **joints** (which connect the links and define their motion).
+
+Here's a snippet of what a URDF file looks like:
+
+```xml
+<robot name="my_humanoid">
+  <link name="torso">
+    <visual>
+      <geometry>
+        <cylinder length="0.6" radius="0.2"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="torso_to_head" type="revolute">
+    <parent link="torso"/>
+    <child link="head"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="1000.0" lower="-1.57" upper="1.57" velocity="0.5"/>
+  </joint>
+
+  <link name="head">
+    <visual>
+      <geometry>
+        <sphere radius="0.2"/>
+      </geometry>
+    </visual>
+  </link>
+</robot>
+```
+
+**Xacro (XML Macros)** is often used with URDF to make the files more readable and reusable. It allows you to define constants and create macros for repeating structures.
+
+You can visualize your robot's URDF model in **RViz2**, a 3D visualization tool for ROS 2. This is a great way to check that your model is correct.
+
+## TF2: Frames & Transformations
+
+**TF2** is the transform library in ROS 2. It keeps track of the coordinate frames of all the different parts of your robot. For example, you might have a frame for the base of the robot, a frame for the torso, and a frame for the head.
+
+TF2 allows you to ask for the transformation between any two frames in the system at any given time. This is incredibly useful for tasks like:
+
+*   Knowing where your robot's hand is relative to its head.
+*   Transforming sensor data from the sensor's frame to the robot's base frame.
+*   Placing objects in the correct position in RViz.
+
+## Launch Files & Multi-node Systems
+
+As your robotic system grows, you'll find yourself needing to run multiple nodes at once. **Launch files** are the standard way to do this in ROS 2.
+
+Launch files are Python scripts that allow you to:
+
+*   Start multiple nodes at once.
+*   Set parameters for your nodes.
+*   Remap topic names.
+*   Nest launch files within other launch files.
+
+Here's a simple launch file that starts two nodes:
+
+```python
+from launch import LaunchDescription
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    return LaunchDescription([
+        Node(
+            package='my_robot_pkg',
+            executable='talker',
+            name='my_talker'),
+        Node(
+            package='my_robot_pkg',
+            executable='listener',
+            name='my_listener'),
+    ])
+```
+
+In the next chapters, we'll put all of this into practice as we build a digital twin of a humanoid robot and give it the ability to perceive and interact with its environment.
