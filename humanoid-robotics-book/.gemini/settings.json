@@ -2,39 +2,87 @@
   "mcpServers": {
     "test": {
       "command": "echo",
-      "args": ["test"]
+      "args": [
+        "test"
+      ]
     },
     "context7": {
       "command": "npx",
-      "args": ["@upstash/context7-mcp"]
+      "args": [
+        "@upstash/context7-mcp",
+        "--global"
+      ]
     },
     "npm-install": {
       "command": "npm",
-      "args": ["install"]
+      "args": [
+        "install"
+      ]
     },
     "docusaurus-build": {
       "command": "npx",
-      "args": ["docusaurus", "build"]
+      "args": [
+        "docusaurus",
+        "build",
+        "--global"
+      ]
     },
     "docusaurus-dev": {
       "command": "npx",
-      "args": ["docusaurus", "start"]
+      "args": [
+        "docusaurus",
+        "start",
+        "--global"
+      ]
     },
     "github-pull": {
       "command": "git",
-      "args": ["pull", "origin", "main"]
+      "args": [
+        "pull",
+        "origin",
+        "main"
+      ]
     },
     "github-commit": {
       "command": "git",
-      "args": ["add", "."]
+      "args": [
+        "add",
+        "."
+      ]
     },
     "github-push": {
       "command": "git",
-      "args": ["commit", "-m", "Update docs via Gemini MCP && git push origin main"]
+      "args": [
+        "commit",
+        "-m",
+        "Update docs via Gemini MCP"
+      ]
     },
     "github-pages-deploy": {
       "command": "npx",
-      "args": ["gh-pages", "-d", "build"]
+      "args": [
+        "gh-pages",
+        "-d",
+        "build"
+      ]
+    },
+    "github-mcp": {
+      "command": "node",
+      "args": [
+        "C:\\Users\\HP\\AppData\\Roaming\\npm\\node_modules\\@modelcontextprotocol\\server-github\\dist\\index.js",
+        "--global"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "YOUR_GITHUB_TOKEN"
+      }
+    },
+    "deploy-ghpages": {
+      "command": "npx",
+      "args": [
+        "gh-pages",
+        "build",
+        "--global"
+      ]
     }
   }
 }
